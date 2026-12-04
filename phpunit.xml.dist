@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit bootstrap="vendor/autoload.php" colors="true" cacheDirectory="var/phpunit/cache">
+  <testsuites><testsuite name="Application"><directory>tests</directory></testsuite></testsuites>
+  <php><env name="KERNEL_CLASS" value="App\Kernel"/><env name="APP_ENV" value="test"/><env name="DATABASE_URL" value="sqlite:///%kernel.project_dir%/var/test.db"/><env name="PUBLISH_FAILURE_RATE" value="0"/><env name="PROCESS_FAILURE_RATE" value="1"/><env name="MAX_RETRIES" value="1"/><env name="RETRY_MULTIPLIER" value="2"/><env name="PROCESSING_DELAY_MS" value="0"/><env name="RETRY_DELAY_MS" value="0"/><env name="MESSENGER_TRANSPORT_DSN" value="in-memory://"/><env name="MESSENGER_FAILURE_DSN" value="in-memory://"/></php>
+</phpunit>

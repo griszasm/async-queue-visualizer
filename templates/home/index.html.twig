@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RabbitMQ + Symfony Messenger — wizualizacja</title>
+  <link rel="stylesheet" href="/build/app.css">
+</head>
+<body>
+<main id="app" class="shell" data-round-id="{{ roundId }}">
+  <header class="heading">
+    <div><div class="eyebrow">Demo przepływu wiadomości</div><h1>RabbitMQ + Symfony Messenger</h1><p>Każdy kwadrat to zadanie symulujące wysłanie maila. Worker działa jako osobny proces.</p></div>
+    <div class="controls"><button class="button primary" id="publish-all">Kliknij wszystkie</button><button class="button" id="reset-round">Reset rundy</button></div>
+  </header>
+  <div class="run-meta">Runda: <span id="round-id"></span></div>
+  <section class="panel">
+    <h2>Przepływ wiadomości</h2>
+    <div class="flow"><div class="stage">Kliknięcie</div><span class="arrow">→</span><div class="stage">Publikacja</div><span class="arrow">→</span><div id="queue-stage" class="stage">RabbitMQ Queue</div><span class="arrow">→</span><div id="worker-stage" class="stage">Worker / Handler</div><span class="arrow">→</span><div id="results-stage" class="stage">ACK → Completed</div></div>
+    <div id="retry-stage" class="stage">Błąd → Retry → Worker ponownie → Failure Transport → Failed</div>
+  </section>
+  <section class="metrics" aria-label="Liczniki"><div class="metric"><span>Oczekujące (przybliżenie)</span><strong id="queued-count">0</strong></div><div class="metric"><span>Przetwarzane</span><strong id="processing-count">0</strong></div><div class="metric"><span>Sukces</span><strong id="completed-count">0</strong></div><div class="metric"><span>Błędy</span><strong id="failed-count">0</strong></div><div class="metric"><span>Ponowienia</span><strong id="retry-count">0</strong></div></section>
+  <div class="layout">
+    <section class="panel"><h2>Wybierz zadanie</h2><div id="task-grid" class="grid" aria-label="150 zadań"></div><div class="legend"><span><i class="swatch" style="background:#667080"></i>Oczekuje</span><span><i class="swatch" style="background:#f1b844"></i>Publikuje</span><span><i class="swatch" style="background:#498eea"></i>W kolejce</span><span><i class="swatch" style="background:#a879e7"></i>Przetwarzanie</span><span><i class="swatch" style="background:#f28d47"></i>Retry</span><span><i class="swatch" style="background:#52d396"></i>Sukces</span><span><i class="swatch" style="background:#ed5d69"></i>Błąd</span></div><div class="grid-note">Kwadraty mają 25 × 25 px. Najedź, aby zobaczyć identyfikator, stan i numer próby.</div></section>
+    <aside class="columns"><section class="mini-panel"><h3>Queue</h3><div id="queue-list" class="list">Brak oczekujących wiadomości</div><div class="approx">Stan aplikacji jest przybliżeniem zawartości RabbitMQ.</div></section><section class="mini-panel"><h3>Worker</h3><div id="worker-list" class="list">Brak aktualnie raportowanych zadań</div><div class="approx">Status procesu workera nie jest wykrywany.</div></section><section class="mini-panel"><h3>Results</h3><div id="results-list" class="list">Brak rezultatów</div></section><div id="connection-status" class="status" role="status">Łączenie…</div></aside>
+  </div>
+  <section class="panel"><h2>Dziennik zdarzeń z backendu</h2><ol id="event-log" class="event-log"></ol></section>
+</main>
+<script type="module" src="/build/app.js"></script>
+</body>
+</html>

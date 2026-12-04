@@ -1,0 +1,9 @@
+.git
+.idea
+.env.local
+node_modules
+vendor
+var
+tests
+phpunit.xml.dist
+README.md

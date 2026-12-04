@@ -1,0 +1,8 @@
+/vendor/
+/node_modules/
+/var/
+/public/build/
+/.env.local
+/.env
+/phpunit.xml
+/.idea/

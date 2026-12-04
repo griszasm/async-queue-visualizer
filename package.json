@@ -1,0 +1,7 @@
+{
+  "name": "rabbitmq-messenger-visualizer",
+  "private": true,
+  "type": "module",
+  "scripts": {"build": "node esbuild.config.mjs", "watch": "node esbuild.config.mjs --watch"},
+  "devDependencies": {"esbuild": "^0.25.0", "typescript": "^5.8.0"}
+}

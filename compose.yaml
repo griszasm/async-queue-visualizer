@@ -1,0 +1,64 @@
+services:
+  rabbitmq:
+    image: rabbitmq:4-management
+    hostname: rabbitmq
+    ports:
+      - "5673:5672"
+      - "15673:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+  app:
+    build: .
+    init: true
+    env_file: .env
+    environment:
+      APP_ENV: ${APP_ENV:-dev}
+      APP_SECRET: ${APP_SECRET:-change_this_secret}
+      DATABASE_URL: "sqlite:///%kernel.project_dir%/var/app.db"
+      MESSENGER_TRANSPORT_DSN: "amqp://guest:guest@rabbitmq:5672/%2f/messages?confirm_timeout=1"
+      MESSENGER_FAILURE_DSN: "doctrine://default?queue_name=failed"
+    ports:
+      - "8000:8000"
+    volumes:
+      - sqlite_data:/app/var
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "php", "-r", "$$body = @file_get_contents('http://127.0.0.1:8000/'); exit($$body === false || $$body === '' ? 1 : 0);"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 20s
+    restart: unless-stopped
+  worker:
+    build: .
+    init: true
+    env_file: .env
+    environment:
+      APP_ENV: ${APP_ENV:-dev}
+      APP_SECRET: ${APP_SECRET:-change_this_secret}
+      DATABASE_URL: "sqlite:///%kernel.project_dir%/var/app.db"
+      MESSENGER_TRANSPORT_DSN: "amqp://guest:guest@rabbitmq:5672/%2f/messages?confirm_timeout=1"
+      MESSENGER_FAILURE_DSN: "doctrine://default?queue_name=failed"
+    command: ["worker"]
+    volumes:
+      - sqlite_data:/app/var
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      app:
+        condition: service_healthy
+    restart: unless-stopped
+volumes:
+  rabbitmq_data:
+  sqlite_data:

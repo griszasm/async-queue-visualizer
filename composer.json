@@ -1,0 +1,27 @@
+{
+  "name": "demo/rabbitmq-messenger-visualizer",
+  "license": "proprietary",
+  "type": "project",
+  "require": {
+    "php": ">=8.4",
+    "ext-pdo": "*",
+    "ext-pdo_sqlite": "*",
+    "ext-amqp": "*",
+    "symfony/console": "^8.0",
+    "symfony/dotenv": "^8.0",
+    "symfony/framework-bundle": "^8.0",
+    "symfony/runtime": "^8.0",
+    "symfony/twig-bundle": "^8.0",
+    "symfony/messenger": "^8.0",
+    "symfony/amqp-messenger": "^8.0",
+    "symfony/doctrine-messenger": "^8.0",
+    "symfony/orm-pack": "^2.0",
+    "doctrine/doctrine-migrations-bundle": "^4.0"
+  },
+  "require-dev": {"phpunit/phpunit": "^12.0", "symfony/phpunit-bridge": "^8.0", "symfony/browser-kit": "^8.0"},
+  "autoload": {"psr-4": {"App\\": "src/"}},
+  "autoload-dev": {"psr-4": {"App\\Tests\\": "tests/"}},
+  "scripts": {},
+  "extra": {"symfony": {"allow-contrib": false, "require": "8.1.*"}},
+  "config": {"allow-plugins": {"php-http/discovery": true, "symfony/runtime": true, "symfony/flex": true}, "sort-packages": true}
+}
